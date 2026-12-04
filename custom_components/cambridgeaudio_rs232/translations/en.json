@@ -1,0 +1,51 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Device is already configured"
+    },
+    "error": {
+      "cannot_connect": "Failed to connect",
+      "unknown": "Unexpected error"
+    },
+    "step": {
+      "user": {
+        "data": {
+          "device": "Port"
+        },
+        "data_description": {
+          "device": "The serial port or ESPHome serial proxy connected to the receiver."
+        }
+      }
+    }
+  },
+  "entity": {
+    "media_player": {
+      "receiver": {
+        "state_attributes": {
+          "source": {
+            "state": {
+              "aux": "Aux",
+              "cd": "CD",
+              "direct_7_1": "7.1 Direct In",
+              "dvd": "DVD",
+              "rec1": "Rec 1",
+              "rec2": "Rec 2",
+              "tuner": "Tuner",
+              "video1": "Video 1",
+              "video2": "Video 2",
+              "video3": "Video 3"
+            }
+          }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Error connecting to Cambridge Audio receiver at {port}"
+    },
+    "invalid_source": {
+      "message": "{source} is not a valid input source"
+    }
+  }
+}

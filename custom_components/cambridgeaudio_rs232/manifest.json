@@ -1,0 +1,15 @@
+{
+  "domain": "cambridgeaudio_rs232",
+  "name": "Cambridge Audio RS-232",
+  "categories": ["media_entertainment.speakers_audio"],
+  "codeowners": ["@ferarias"],
+  "config_flow": true,
+  "connectivity": ["serial"],
+  "dependencies": ["usb"],
+  "documentation": "https://github.com/ferarias/ha-cambridgeaudio-rs232",
+  "integration_type": "hub",
+  "iot_class": "assumed_state",
+  "issue_tracker": "https://github.com/ferarias/ha-cambridgeaudio-rs232/issues",
+  "requirements": ["cambridgeaudio-rs232==0.1.0"],
+  "version": "0.1.0"
+}
