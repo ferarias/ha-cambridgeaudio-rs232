@@ -7,9 +7,9 @@ from unittest.mock import AsyncMock, patch
 
 from cambridgeaudio_rs232 import AzurReceiver, AzurState
 import pytest
-from pytest_homeassistant.common import MockConfigEntry
+from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from homeassistant.components.cambridgeaudio_rs232.const import DOMAIN
+from custom_components.cambridgeaudio_rs232.const import DOMAIN
 from homeassistant.const import CONF_DEVICE
 from homeassistant.core import HomeAssistant
 
@@ -90,7 +90,7 @@ def mock_config_entry() -> MockConfigEntry:
 def mock_setup_entry() -> Generator[AsyncMock]:
     """Patch out the real setup so config-flow tests don't touch hardware."""
     with patch(
-        "homeassistant.components.cambridgeaudio_rs232.async_setup_entry",
+        "custom_components.cambridgeaudio_rs232.async_setup_entry",
         return_value=True,
     ) as mock_setup:
         yield mock_setup
@@ -114,7 +114,7 @@ async def init_components(
     """Set up the integration with a fully mocked receiver."""
     mock_config_entry.add_to_hass(hass)
     with patch(
-        "homeassistant.components.cambridgeaudio_rs232.AzurReceiver",
+        "custom_components.cambridgeaudio_rs232.AzurReceiver",
         return_value=mock_receiver,
     ):
         await hass.config_entries.async_setup(mock_config_entry.entry_id)
