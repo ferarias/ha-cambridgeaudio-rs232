@@ -1,2 +1,2 @@
-pytest-homeassistant-custom-component==0.13.375
+pytest-homeassistant-custom-component==0.13.316
 cambridgeaudio-rs232==0.1.0
