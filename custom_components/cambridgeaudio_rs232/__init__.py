@@ -9,7 +9,15 @@ from homeassistant.exceptions import ConfigEntryNotReady
 
 from .const import DOMAIN, LOGGER, CambridgeAudioRS232ConfigEntry
 
-PLATFORMS = [Platform.MEDIA_PLAYER]
+PLATFORMS = [
+    Platform.MEDIA_PLAYER,
+    Platform.NUMBER,
+    Platform.SELECT,
+    Platform.SWITCH,
+    Platform.BUTTON,
+    Platform.REMOTE,
+    Platform.SENSOR,
+]
 
 
 async def async_setup_entry(
