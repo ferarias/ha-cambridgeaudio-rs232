@@ -3,9 +3,9 @@
 from unittest.mock import AsyncMock, patch
 
 import pytest
-from pytest_homeassistant.common import MockConfigEntry
+from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from homeassistant.components.cambridgeaudio_rs232.const import DOMAIN
+from custom_components.cambridgeaudio_rs232.const import DOMAIN
 from homeassistant.config_entries import SOURCE_USER
 from homeassistant.const import CONF_DEVICE
 from homeassistant.core import HomeAssistant
@@ -27,7 +27,7 @@ async def test_user_form_creates_entry(
     mock_receiver = AsyncMock()
     mock_receiver.connected = True
     with patch(
-        "homeassistant.components.cambridgeaudio_rs232.config_flow.AzurReceiver",
+        "custom_components.cambridgeaudio_rs232.config_flow.AzurReceiver",
         return_value=mock_receiver,
     ):
         result = await hass.config_entries.flow.async_configure(
@@ -67,7 +67,7 @@ async def test_user_form_error(
     mock_receiver.connected = False
     mock_receiver.connect.side_effect = side_effect
     with patch(
-        "homeassistant.components.cambridgeaudio_rs232.config_flow.AzurReceiver",
+        "custom_components.cambridgeaudio_rs232.config_flow.AzurReceiver",
         return_value=mock_receiver,
     ):
         result = await hass.config_entries.flow.async_configure(
@@ -80,7 +80,7 @@ async def test_user_form_error(
     mock_receiver.connect.side_effect = None
     mock_receiver.connected = True
     with patch(
-        "homeassistant.components.cambridgeaudio_rs232.config_flow.AzurReceiver",
+        "custom_components.cambridgeaudio_rs232.config_flow.AzurReceiver",
         return_value=mock_receiver,
     ):
         result = await hass.config_entries.flow.async_configure(
@@ -104,7 +104,7 @@ async def test_user_duplicate_device_aborts(
     mock_receiver = AsyncMock()
     mock_receiver.connected = True
     with patch(
-        "homeassistant.components.cambridgeaudio_rs232.config_flow.AzurReceiver",
+        "custom_components.cambridgeaudio_rs232.config_flow.AzurReceiver",
         return_value=mock_receiver,
     ):
         result = await hass.config_entries.flow.async_configure(

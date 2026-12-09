@@ -1,0 +1,24 @@
+name: Test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: "ubuntu-latest"
+    steps:
+      - uses: "actions/checkout@v4"
+      - uses: "actions/setup-python@v5"
+        with:
+          python-version: "3.14"
+      - name: Install test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements_test.txt
+          # --no-deps: avoid co-resolving serialx[esphome]'s aioesphomeapi
+          # pin against homeassistant's own dependency graph. Tests mock the
+          # receiver entirely, so the esphome extra is never exercised.
+          pip install --no-deps cambridgeaudio-rs232==0.1.0
+      - name: Run pytest
+        run: pytest

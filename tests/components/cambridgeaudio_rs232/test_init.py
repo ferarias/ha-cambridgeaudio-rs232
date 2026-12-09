@@ -4,7 +4,7 @@ from unittest.mock import patch
 
 from cambridgeaudio_rs232 import AzurState
 import pytest
-from pytest_homeassistant.common import MockConfigEntry
+from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import CONF_DEVICE
@@ -48,7 +48,7 @@ async def test_setup_retry_hides_device_secret(
     mock_receiver.connect.side_effect = ConnectionError
 
     with patch(
-        "homeassistant.components.cambridgeaudio_rs232.AzurReceiver",
+        "custom_components.cambridgeaudio_rs232.AzurReceiver",
         return_value=mock_receiver,
     ):
         await hass.config_entries.async_setup(mock_config_entry.entry_id)
