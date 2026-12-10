@@ -20,6 +20,10 @@ from .const import DOMAIN, CambridgeAudioRS232ConfigEntry
 
 PARALLEL_UPDATES = 1
 
+# Verified against real hardware: the OSD shows MIN at -90dB and MAX at -4dB.
+VOLUME_MIN_DB = -90
+VOLUME_MAX_DB = -4
+
 SOURCE_TO_HA: dict[InputSource, str] = {
     InputSource.TUNER: "tuner",
     InputSource.DVD: "dvd",
@@ -59,6 +63,7 @@ class CambridgeAudioRS232MediaPlayer(MediaPlayerEntity):
         MediaPlayerEntityFeature.TURN_ON
         | MediaPlayerEntityFeature.TURN_OFF
         | MediaPlayerEntityFeature.VOLUME_STEP
+        | MediaPlayerEntityFeature.VOLUME_SET
         | MediaPlayerEntityFeature.VOLUME_MUTE
         | MediaPlayerEntityFeature.SELECT_SOURCE
     )
@@ -100,7 +105,9 @@ class CambridgeAudioRS232MediaPlayer(MediaPlayerEntity):
             else MediaPlayerState.OFF
         )
         self._attr_volume_level = (
-            None if state.volume_db is None else (state.volume_db + 90) / 90
+            None
+            if state.volume_db is None
+            else (state.volume_db - VOLUME_MIN_DB) / (VOLUME_MAX_DB - VOLUME_MIN_DB)
         )
         self._attr_is_volume_muted = state.muted
         self._attr_source = SOURCE_TO_HA.get(state.source) if state.source else None
@@ -147,6 +154,11 @@ class CambridgeAudioRS232MediaPlayer(MediaPlayerEntity):
     @override
     async def async_volume_down(self) -> None:
         await self._receiver.volume_down()
+
+    @override
+    async def async_set_volume_level(self, volume: float) -> None:
+        target_db = round(VOLUME_MIN_DB + volume * (VOLUME_MAX_DB - VOLUME_MIN_DB))
+        await self._receiver.set_volume(target_db)
 
     @override
     async def async_mute_volume(self, mute: bool) -> None:

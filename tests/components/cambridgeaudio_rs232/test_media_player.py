@@ -12,6 +12,7 @@ from homeassistant.components.media_player import (
     SERVICE_TURN_ON,
     SERVICE_VOLUME_DOWN,
     SERVICE_VOLUME_MUTE,
+    SERVICE_VOLUME_SET,
     SERVICE_VOLUME_UP,
 )
 from homeassistant.const import ATTR_ENTITY_ID, STATE_OFF, STATE_ON, STATE_UNAVAILABLE
@@ -92,7 +93,7 @@ async def test_volume_up_and_down(
     )
     assert hass.states.get(ENTITY_ID).attributes[
         ATTR_MEDIA_VOLUME_LEVEL
-    ] == pytest.approx((-28 + 90) / 90)
+    ] == pytest.approx((-28 + 90) / 86)
 
     await hass.services.async_call(
         MEDIA_PLAYER_DOMAIN,
@@ -102,7 +103,30 @@ async def test_volume_up_and_down(
     )
     assert hass.states.get(ENTITY_ID).attributes[
         ATTR_MEDIA_VOLUME_LEVEL
-    ] == pytest.approx((-30 + 90) / 90)
+    ] == pytest.approx((-30 + 90) / 86)
+
+
+@pytest.mark.usefixtures("init_components")
+async def test_set_volume_level(
+    hass: HomeAssistant, mock_receiver: MockReceiver
+) -> None:
+    """Setting an absolute volume level walks the receiver to the target dB.
+
+    The receiver starts at -30dB; one up-step reaches the -29dB target.
+    """
+    mock_receiver.replies["1,02"] = "06,02,-29"
+
+    await hass.services.async_call(
+        MEDIA_PLAYER_DOMAIN,
+        SERVICE_VOLUME_SET,
+        {ATTR_ENTITY_ID: ENTITY_ID, ATTR_MEDIA_VOLUME_LEVEL: (-29 + 90) / 86},
+        blocking=True,
+    )
+
+    assert "1,02" in mock_receiver.sent
+    assert hass.states.get(ENTITY_ID).attributes[
+        ATTR_MEDIA_VOLUME_LEVEL
+    ] == pytest.approx((-29 + 90) / 86)
 
 
 @pytest.mark.usefixtures("init_components")
