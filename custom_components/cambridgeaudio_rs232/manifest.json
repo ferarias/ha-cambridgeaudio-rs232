@@ -10,6 +10,6 @@
   "integration_type": "hub",
   "iot_class": "assumed_state",
   "issue_tracker": "https://github.com/ferarias/ha-cambridgeaudio-rs232/issues",
-  "requirements": ["cambridgeaudio-rs232==0.1.0"],
-  "version": "0.2.0"
+  "requirements": ["cambridgeaudio-rs232==0.1.2"],
+  "version": "0.2.2"
 }
