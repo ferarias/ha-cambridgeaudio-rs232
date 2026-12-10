@@ -19,6 +19,6 @@ jobs:
           # --no-deps: avoid co-resolving serialx[esphome]'s aioesphomeapi
           # pin against homeassistant's own dependency graph. Tests mock the
           # receiver entirely, so the esphome extra is never exercised.
-          pip install --no-deps cambridgeaudio-rs232==0.1.0
+          pip install --no-deps cambridgeaudio-rs232==0.1.2
       - name: Run pytest
         run: pytest
