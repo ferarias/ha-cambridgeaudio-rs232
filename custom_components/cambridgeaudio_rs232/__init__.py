@@ -1,6 +1,6 @@
 """The Cambridge Audio RS-232 integration."""
 
-from cambridgeaudio_rs232 import AzurReceiver, AzurState
+from cambridgeaudio_rs232 import AzurConnectionError, AzurReceiver, AzurState
 
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import CONF_DEVICE, Platform
@@ -29,7 +29,7 @@ async def async_setup_entry(
 
     try:
         await receiver.connect()
-    except (ConnectionError, OSError, TimeoutError) as err:
+    except (AzurConnectionError, ConnectionError, OSError, TimeoutError) as err:
         if receiver.connected:
             await receiver.disconnect()
         raise ConfigEntryNotReady(

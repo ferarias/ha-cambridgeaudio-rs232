@@ -2,7 +2,7 @@
 
 from unittest.mock import patch
 
-from cambridgeaudio_rs232 import AzurState
+from cambridgeaudio_rs232 import AzurConnectionError, AzurState
 import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
@@ -56,6 +56,27 @@ async def test_setup_retry_hides_device_secret(
 
     assert mock_config_entry.state is ConfigEntryState.SETUP_RETRY
     assert "SECRET" not in (mock_config_entry.reason or "")
+
+
+async def test_setup_retry_on_library_connection_error(
+    hass: HomeAssistant, mock_config_entry: MockConfigEntry
+) -> None:
+    """A connect failure raised as the library's own AzurConnectionError
+    (not a builtin ConnectionError/OSError/TimeoutError) must still retry
+    setup, not be left as an unrecovered SETUP_ERROR."""
+    mock_config_entry.add_to_hass(hass)
+
+    mock_receiver = MockReceiver(AzurState())
+    mock_receiver.connect.side_effect = AzurConnectionError("boom")
+
+    with patch(
+        "custom_components.cambridgeaudio_rs232.AzurReceiver",
+        return_value=mock_receiver,
+    ):
+        await hass.config_entries.async_setup(mock_config_entry.entry_id)
+        await hass.async_block_till_done()
+
+    assert mock_config_entry.state is ConfigEntryState.SETUP_RETRY
 
 
 async def test_remove_entry_while_loaded_does_not_reload(
